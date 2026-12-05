@@ -1,0 +1,34 @@
+<section id="inicio" class="section hero">
+  <img
+    class="hero-img"
+    [src]="imagemAtual().src"
+    [alt]="imagemAtual().alt"
+    [style.object-position]="imagemAtual().pos" />
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-conteudo" [class.hero-conteudo--direita]="imagemAtual().textoDireita">
+    <h1>{{ imagemAtual().titulo }}</h1>
+    <p class="hero-texto">{{ imagemAtual().descricao }}</p>
+  </div>
+
+  <button type="button" class="hero-seta hero-seta--esq" (click)="anterior()" aria-label="Imagem anterior">
+    <span aria-hidden="true">‹</span>
+  </button>
+
+  <button type="button" class="hero-seta hero-seta--dir" (click)="proxima()" aria-label="Próxima imagem">
+    <span aria-hidden="true">›</span>
+  </button>
+
+  <div class="hero-dots" role="tablist" aria-label="Selecionar imagem">
+    @for (img of imagens; track img.src; let i = $index) {
+      <button
+        type="button"
+        class="hero-dot"
+        [class.ativo]="indice() === i"
+        [attr.aria-label]="'Ir para imagem ' + (i + 1)"
+        [attr.aria-selected]="indice() === i"
+        role="tab"
+        (click)="ir(i)"></button>
+    }
+  </div>
+</section>

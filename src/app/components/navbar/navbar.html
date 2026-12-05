@@ -1,0 +1,31 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="navbar-logo" routerLink="/" fragment="inicio">
+      <span>Marcos</span>
+      <span>Restaurador</span>
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      [attr.aria-expanded]="aberto()"
+      aria-controls="nav-menu"
+      aria-label="Menu"
+      (click)="alternar()">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <div class="nav-backdrop" (click)="fechar()"></div>
+
+    <nav id="nav-menu" class="nav-menu" aria-label="Navegação principal" (click)="fechar()">
+      <ul class="nav-links">
+        <li><a routerLink="/" fragment="inicio" [class.ativo]="fragmento() === 'inicio'">Home</a></li>
+        <li><a routerLink="/" fragment="sobre" [class.ativo]="fragmento() === 'sobre'">Sobre</a></li>
+        <li><a routerLink="/" fragment="servicos" [class.ativo]="fragmento() === 'servicos'">Serviços</a></li>
+      </ul>
+      <app-button-contato />
+    </nav>
+  </div>
+</header>

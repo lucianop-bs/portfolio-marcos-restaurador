@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch: # botão "Run workflow" para rodar manualmente
+
+concurrency: # cancela a execução antiga se chegar um push novo na mesma branch
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Testes
+        run: npm test -- --watch=false
+
+      - name: Build (com pré-renderização)
+        run: npm run build
+
+      # --strict: falha se o domínio placeholder (SEU-DOMINIO) reaparecer
+      - name: Checagem de SEO
+        run: npm run check:seo -- --strict
