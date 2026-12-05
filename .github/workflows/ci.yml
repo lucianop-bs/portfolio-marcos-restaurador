@@ -34,3 +34,38 @@ jobs:
       # --strict: falha se o domínio placeholder (SEU-DOMINIO) reaparecer
       - name: Checagem de SEO
         run: npm run check:seo -- --strict
+
+      # Guarda o site pronto para o job de deploy (só em push na main)
+      - name: Salvar build
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/portifolio-marcos-restaurador/browser
+          retention-days: 1
+
+  deploy:
+    # needs: só roda se o job "verificar" passar (testes, build e SEO)
+    needs: verificar
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: # nunca cancela um deploy no meio; o próximo espera na fila
+      group: deploy-producao
+      cancel-in-progress: false
+    environment:
+      name: producao
+      url: https://marcosrestaurador.com
+    steps:
+      - name: Baixar build
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - name: Publicar no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }} --branch=main
