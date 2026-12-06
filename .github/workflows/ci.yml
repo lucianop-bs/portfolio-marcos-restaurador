@@ -4,9 +4,9 @@ on:
   push:
     branches: [main, master]
   pull_request:
-  workflow_dispatch: # botão "Run workflow" para rodar manualmente
+  workflow_dispatch:
 
-concurrency: # cancela a execução antiga se chegar um push novo na mesma branch
+concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
@@ -31,11 +31,9 @@ jobs:
       - name: Build (com pré-renderização)
         run: npm run build
 
-      # --strict: falha se o domínio placeholder (SEU-DOMINIO) reaparecer
       - name: Checagem de SEO
         run: npm run check:seo -- --strict
 
-      # Guarda o site pronto para o job de deploy (só em push na main)
       - name: Salvar build
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -45,16 +43,15 @@ jobs:
           retention-days: 1
 
   deploy:
-    # needs: só roda se o job "verificar" passar (testes, build e SEO)
     needs: verificar
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency: # nunca cancela um deploy no meio; o próximo espera na fila
+    concurrency:
       group: deploy-producao
       cancel-in-progress: false
     environment:
-      name: producao
+      name: PROD
       url: https://marcosrestaurador.com
     steps:
       - name: Baixar build

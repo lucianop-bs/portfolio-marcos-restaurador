@@ -1,6 +1,6 @@
 <header class="navbar">
   <div class="container navbar-inner">
-    <a class="navbar-logo" routerLink="/" fragment="inicio">
+    <a class="navbar-logo marca" routerLink="/" fragment="inicio">
       <span>Marcos</span>
       <span>Restaurador</span>
     </a>
@@ -20,12 +20,32 @@
     <div class="nav-backdrop" (click)="fechar()"></div>
 
     <nav id="nav-menu" class="nav-menu" aria-label="Navegação principal" (click)="fechar()">
+      <div class="nav-menu-topo marca" aria-hidden="true">
+        <span>Marcos</span>
+        <span>Restaurador</span>
+      </div>
+
       <ul class="nav-links">
-        <li><a routerLink="/" fragment="inicio" [class.ativo]="fragmento() === 'inicio'">Home</a></li>
-        <li><a routerLink="/" fragment="sobre" [class.ativo]="fragmento() === 'sobre'">Sobre</a></li>
-        <li><a routerLink="/" fragment="servicos" [class.ativo]="fragmento() === 'servicos'">Serviços</a></li>
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              routerLink="/"
+              [fragment]="link.id"
+              [class.ativo]="secaoAtual() === link.id"
+              [attr.aria-current]="secaoAtual() === link.id ? 'location' : null">
+              {{ link.texto }}
+            </a>
+          </li>
+        }
       </ul>
-      <app-button-contato />
+
+      <div class="nav-acoes">
+        <app-button-contato />
+        <p class="nav-info">
+          <a [href]="contato.telefoneLink">{{ contato.telefoneExibicao }}</a>
+          <span>{{ contato.regiao }}</span>
+        </p>
+      </div>
     </nav>
   </div>
 </header>

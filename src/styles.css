@@ -69,6 +69,10 @@ body:has(app-navbar.menu-aberto) {
   overflow: hidden;
 }
 
+body:has(app-navbar.menu-aberto) app-whatsapp-flutuante {
+  display: none;
+}
+
 img,
 svg,
 video {
@@ -111,27 +115,44 @@ video {
   color: var(--cor-texto-claro);
 }
 
-/* Âncoras do menu não ficam escondidas atrás da navbar fixa */
-section[id] {
-  scroll-margin-top: var(--navbar-h);
-}
-
-/* Título padrão das seções da página */
 .secao-titulo {
   font-family: var(--font-sub-title-navbar);
   font-size: var(--fs-600);
   font-weight: 500;
   margin-bottom: var(--space-lg);
+
+  &::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin-top: var(--space-xs);
+    background-color: var(--cor-dourado);
+  }
 }
 
 .section--escura .secao-titulo {
   color: var(--cor-texto-claro);
+
+  &::after {
+    background-color: var(--cor-dourado-claro);
+  }
 }
 
-.grid-auto {
-  display: grid;
-  gap: var(--space-md);
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+.revelar {
+  opacity: 0;
+}
+
+.revelar.revelado {
+  opacity: 1;
+  animation: revelar .8s cubic-bezier(.22, .8, .3, 1) var(--atraso, 0ms) backwards;
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 .visually-hidden {

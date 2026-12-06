@@ -8,7 +8,6 @@ describe('HeroCarousel', () => {
   const titulo = () => host.querySelector('h1')!.textContent!.trim();
   const secao = () => host.querySelector<HTMLElement>('section.hero')!;
 
-  /** Simula um dedo indo de (x0, y0) até (x1, y1). */
   const arrastar = async (x0: number, y0: number, x1: number, y1: number) => {
     const ponto = (x: number, y: number) => [{ clientX: x, clientY: y }];
     secao().dispatchEvent(Object.assign(new Event('touchstart'), { touches: ponto(x0, y0) }));

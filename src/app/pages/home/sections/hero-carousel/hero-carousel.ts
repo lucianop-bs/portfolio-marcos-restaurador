@@ -47,11 +47,8 @@ export class HeroCarousel {
 
   protected readonly indice = signal(0);
   protected readonly imagemAtual = computed(() => this.imagens[this.indice()]);
-  /** Só o slide atual: o @for recria a imagem a cada troca, o que dispara a animação de entrada. */
   protected readonly slide = computed(() => [this.imagemAtual()]);
-  /** Lado por onde o novo slide entra; null antes da primeira troca (carregamento sem animação). */
   protected readonly direcao = signal<'proxima' | 'anterior' | null>(null);
-  /** Quanto o dedo já arrastou na horizontal (px); a imagem acompanha o gesto. */
   protected readonly arraste = signal(0);
 
   private toque: { x: number; y: number; horizontal: boolean | null } | null = null;
@@ -82,7 +79,6 @@ export class HeroCarousel {
     const dx = e.touches[0].clientX - this.toque.x;
     const dy = e.touches[0].clientY - this.toque.y;
 
-    // Decide uma única vez se o gesto é trocar de imagem (horizontal) ou rolar a página (vertical)
     if (this.toque.horizontal === null && Math.hypot(dx, dy) > 8) {
       this.toque.horizontal = Math.abs(dx) > Math.abs(dy);
     }
@@ -99,5 +95,4 @@ export class HeroCarousel {
   }
 }
 
-/** Distância mínima (px) que o dedo precisa arrastar para trocar de imagem. */
 const LIMITE_ARRASTE = 50;

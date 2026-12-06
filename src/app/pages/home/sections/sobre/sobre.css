@@ -4,4 +4,26 @@
   line-height: 1.6;
   max-width: 55ch;
   color: var(--cor-texto-suave);
+
+  & a {
+    color: var(--cor-marrom);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(182 130 53 / .45);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s ease, color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--cor-dourado-escuro);
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.sobre {
+  height: auto;
+  display: block;
+  padding-bottom: 0;
 }

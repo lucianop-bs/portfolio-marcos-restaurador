@@ -1,11 +1,45 @@
-<section id="servicos" class="section section--escura">
+<section id="servicos" class="section section--escura servicos">
   <div class="container">
-    <h2 class="secao-titulo">Serviços</h2>
-    <div class="grid-auto">
-      @for (servico of servicos; track servico.titulo) {
-        <article class="card">
+    <header class="cabecalho" appRevelar>
+      <h2 class="secao-titulo">Serviços</h2>
+      <p class="intro">
+        Do diagnóstico ao acabamento, cada peça recebe o cuidado que a sua história pede.
+      </p>
+    </header>
+
+    <div class="grade">
+      @for (servico of servicos; track servico.titulo; let i = $index) {
+        <article
+          class="servico"
+          appRevelar
+          [style.--atraso]="(i % 3) * 90 + 'ms'"
+          (pointermove)="mover($event)"
+          (pointerleave)="soltar($event)">
+          @for (foto of [fotoDoFundo(servico)]; track foto.src) {
+            <div class="fundo" aria-hidden="true" [style.background-image]="'url(' + foto.src + ')'"></div>
+          }
+
+          <ul class="fotos" role="list" [attr.aria-label]="'Exemplos de ' + servico.titulo">
+            @for (foto of servico.fotos.slice(0, maxFotos); track foto.src; let f = $index) {
+              <li class="foto" [class.no-fundo]="fotoDoFundo(servico) === foto" (pointerenter)="mostrarNoFundo(servico, f)">
+                <img
+                  [src]="foto.src"
+                  [alt]="foto.alt"
+                  [style.object-position]="foto.pos ?? 'center'"
+                  width="60"
+                  height="60"
+                  loading="lazy"
+                  decoding="async" />
+              </li>
+            }
+          </ul>
           <h3>{{ servico.titulo }}</h3>
           <p>{{ servico.descricao }}</p>
+          <ul class="itens">
+            @for (item of servico.itens; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
         </article>
       }
     </div>

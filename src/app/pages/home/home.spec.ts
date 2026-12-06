@@ -8,6 +8,6 @@ describe('Home', () => {
     const host = fixture.nativeElement as HTMLElement;
 
     const ids = [...host.querySelectorAll('section[id]')].map((s) => s.id);
-    expect(ids).toEqual(['inicio', 'servicos', 'sobre']);
+    expect(ids).toEqual(['inicio', 'sobre', 'servicos', 'contato']);
   });
 });

@@ -2,13 +2,11 @@
   position: relative;
   overflow: hidden;
   padding: 0;
-  /* O navegador cuida da rolagem vertical; o gesto horizontal troca a imagem */
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Imagem e texto acompanham o dedo durante o arraste e voltam suavemente se soltar antes do limite */
 .hero-img,
 .hero-conteudo {
   translate: var(--arraste, 0px) 0;
@@ -19,7 +17,6 @@
   transition: none;
 }
 
-/* Novo slide desliza para dentro pelo lado de onde veio (não anima no carregamento) */
 .hero.entra-da-direita :is(.hero-img, .hero-conteudo) {
   animation: entra-da-direita .45s ease both;
 }
@@ -73,11 +70,6 @@
   text-align: right;
 }
 
-/*
- * Tela em pé (celular/tablet): as fotos são deitadas, então em tela cheia sobrava só 1/3 da largura.
- * Aqui o hero fica um pouco mais baixo (mostra mais da foto), cada imagem usa o próprio
- * enquadramento (posMobile) e o texto desce para a base, sem cobrir quem aparece na foto.
- */
 @media (orientation: portrait) {
   .hero {
     height: min(calc(100svh - var(--navbar-h)), 140vw);
@@ -172,7 +164,6 @@
   right: var(--gutter);
 }
 
-/* Celular e tablet (tela de toque): troca arrastando o dedo, sem setas */
 @media (hover: none) and (pointer: coarse) {
   .hero-seta {
     display: none;
