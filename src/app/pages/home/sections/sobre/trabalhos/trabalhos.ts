@@ -42,10 +42,26 @@ export class Trabalhos {
 
   constructor() {
     afterNextRender(() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      this.pinado.set(true);
-      requestAnimationFrame(() => this.medir());
+      const telaGrande = matchMedia('(width >= 48em) and (prefers-reduced-motion: no-preference)');
+      const aplicar = () => {
+        this.pinado.set(telaGrande.matches);
+        if (telaGrande.matches) {
+          requestAnimationFrame(() => this.medir());
+        } else {
+          this.alturaTotal.set(null);
+          this.aoArrastar();
+        }
+      };
+      telaGrande.addEventListener('change', aplicar);
+      aplicar();
     });
+  }
+
+  protected aoArrastar(): void {
+    if (this.pinado()) return;
+    const trilho = this.trilho().nativeElement;
+    const total = trilho.scrollWidth - trilho.clientWidth;
+    this.progresso.set(total > 0 ? Math.min(1, Math.max(0, trilho.scrollLeft / total)) : 0);
   }
 
   protected fotoAtual(t: Trabalho): Foto {

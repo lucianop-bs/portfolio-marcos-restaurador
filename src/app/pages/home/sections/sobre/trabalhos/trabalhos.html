@@ -8,9 +8,9 @@
       </a>
     </header>
 
-    <div class="trilho" #trilho [style.translate]="pinado() ? deslocamento() + 'px 0' : null">
+    <div class="trilho" #trilho [style.translate]="pinado() ? deslocamento() + 'px 0' : null" (scroll)="aoArrastar()">
       @for (t of trabalhos; track t.id; let i = $index) {
-        <article class="trabalho" [class.ativo]="!pinado() || i === atual()" [attr.aria-labelledby]="'trabalho-' + t.id">
+        <article class="trabalho" [class.ativo]="i === atual()" [attr.aria-labelledby]="'trabalho-' + t.id">
           <div class="fotos">
             <figure class="foto-principal">
               @for (foto of [fotoAtual(t)]; track foto.src) {
@@ -52,10 +52,8 @@
       }
     </div>
 
-    @if (pinado()) {
-      <div class="progresso" aria-hidden="true">
-        <span [style.scale]="progresso() + ' 1'"></span>
-      </div>
-    }
+    <div class="progresso" aria-hidden="true">
+      <span [style.scale]="progresso() + ' 1'"></span>
+    </div>
   </div>
 </div>
