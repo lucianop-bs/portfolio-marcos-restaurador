@@ -1,21 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { Home } from './home';
 
 describe('Home', () => {
-  let component: Home;
-  let fixture: ComponentFixture<Home>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Home],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Home);
-    component = fixture.componentInstance;
+  it('monta as seções na ordem da página', async () => {
+    const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
-  });
+    const host = fixture.nativeElement as HTMLElement;
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    const ids = [...host.querySelectorAll('section[id]')].map((s) => s.id);
+    expect(ids).toEqual(['inicio', 'servicos', 'sobre']);
   });
 });

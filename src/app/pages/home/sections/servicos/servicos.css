@@ -1,0 +1,21 @@
+.card {
+  padding: var(--space-md);
+  border: 1px solid rgb(255 255 255 / .1);
+  border-left: 3px solid var(--cor-dourado-claro);
+  border-radius: 12px;
+  background-color: var(--cor-rustico-claro);
+
+  & h3 {
+    font-family: var(--font-sub-title-navbar);
+    font-size: var(--fs-400);
+    font-weight: 600;
+    color: var(--cor-dourado-claro);
+    margin-bottom: var(--space-xs);
+  }
+
+  & p {
+    font-size: var(--fs-200);
+    line-height: 1.6;
+    color: var(--cor-texto-claro-suave);
+  }
+}

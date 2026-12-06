@@ -1,15 +1,29 @@
-<section id="inicio" class="section hero">
-  <img
-    class="hero-img"
-    [src]="imagemAtual().src"
-    [alt]="imagemAtual().alt"
-    [style.object-position]="imagemAtual().pos" />
-  <div class="hero-overlay"></div>
+<section
+  id="inicio"
+  class="section hero"
+  [class.arrastando]="arraste() !== 0"
+  [class.entra-da-direita]="direcao() === 'proxima'"
+  [class.entra-da-esquerda]="direcao() === 'anterior'"
+  [style.--arraste.px]="arraste()"
+  (touchstart)="inicioToque($event)"
+  (touchmove)="movimentoToque($event)"
+  (touchend)="fimToque()"
+  (touchcancel)="fimToque()">
+  @for (img of slide(); track img.src) {
+    <img
+      class="hero-img"
+      [src]="img.src"
+      [alt]="img.alt"
+      [style.--pos]="img.pos"
+      [style.--pos-mobile]="img.posMobile"
+      draggable="false" />
+    <div class="hero-overlay"></div>
 
-  <div class="container hero-conteudo" [class.hero-conteudo--direita]="imagemAtual().textoDireita">
-    <h1>{{ imagemAtual().titulo }}</h1>
-    <p class="hero-texto">{{ imagemAtual().descricao }}</p>
-  </div>
+    <div class="container hero-conteudo" [class.hero-conteudo--direita]="img.textoDireita">
+      <h1>{{ img.titulo }}</h1>
+      <p class="hero-texto">{{ img.descricao }}</p>
+    </div>
+  }
 
   <button type="button" class="hero-seta hero-seta--esq" (click)="anterior()" aria-label="Imagem anterior">
     <span aria-hidden="true">‹</span>

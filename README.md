@@ -1,6 +1,6 @@
 # Marcos Restaurador
 
-Landing page do meu pai, restaurador de arte sacra e móveis antigos em Brasília – DF.
+Landing page do meu pai, restaurador de arte sacra  em Brasília – DF.
 
 🌐 **https://marcosrestaurador.com**
 

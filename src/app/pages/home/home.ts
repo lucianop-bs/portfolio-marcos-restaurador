@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { HeroCarousel } from '../../components/hero-carousel/hero-carousel';
+import { HeroCarousel } from './sections/hero-carousel/hero-carousel';
+import { Servicos } from './sections/servicos/servicos';
+import { Sobre } from './sections/sobre/sobre';
 
 @Component({
-  imports: [HeroCarousel],
+  imports: [HeroCarousel, Servicos, Sobre],
   selector: 'app-home',
-  styleUrl: './home.css',
   templateUrl: './home.html',
 })
 export class Home {}

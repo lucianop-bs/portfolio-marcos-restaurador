@@ -1,0 +1,13 @@
+<section id="servicos" class="section section--escura">
+  <div class="container">
+    <h2 class="secao-titulo">Serviços</h2>
+    <div class="grid-auto">
+      @for (servico of servicos; track servico.titulo) {
+        <article class="card">
+          <h3>{{ servico.titulo }}</h3>
+          <p>{{ servico.descricao }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

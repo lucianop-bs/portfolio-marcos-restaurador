@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
-  padding-block: .875rem;
+  padding-block: .5rem;
   min-height: var(--navbar-h);
 }
 
@@ -25,7 +25,7 @@
   & > span:nth-child(1) {
     font-family: var(--font-title-navbar);
     color: var(--cor-texto);
-    font-size: var(--fs-800);
+    font-size: clamp(1.6rem, 1.3rem + 1.5vw, 2.5rem);
     line-height: 1;
     text-align: center;
   }

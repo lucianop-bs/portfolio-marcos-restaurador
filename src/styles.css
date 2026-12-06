@@ -48,7 +48,7 @@
   --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
 
   --content-max: 1200px;
-  --navbar-h: 5rem;
+  --navbar-h: 4rem;
 }
 
 html {
@@ -108,6 +108,23 @@ video {
 
 .section--escura {
   background-color: var(--cor-rustico);
+  color: var(--cor-texto-claro);
+}
+
+/* Âncoras do menu não ficam escondidas atrás da navbar fixa */
+section[id] {
+  scroll-margin-top: var(--navbar-h);
+}
+
+/* Título padrão das seções da página */
+.secao-titulo {
+  font-family: var(--font-sub-title-navbar);
+  font-size: var(--fs-600);
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+}
+
+.section--escura .secao-titulo {
   color: var(--cor-texto-claro);
 }
 
