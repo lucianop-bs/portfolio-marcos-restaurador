@@ -15,9 +15,27 @@
 }
 
 .grade {
-  display: grid;
+  --colunas: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-md);
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+
+  & > .servico {
+    flex: 0 0 calc((100% - (var(--colunas) - 1) * var(--space-md)) / var(--colunas));
+  }
+}
+
+@media (width >= 42em) {
+  .grade {
+    --colunas: 2;
+  }
+}
+
+@media (width >= 62em) {
+  .grade {
+    --colunas: 3;
+  }
 }
 
 .servico {

@@ -6,7 +6,7 @@ Landing page do meu pai, restaurador de arte sacra  em Brasília – DF.
 
 ## Sobre
 
-Este é um projeto pessoal que fiz para o meu pai. Ele trabalha há anos com restauração de arte sacra, esculturas em madeira, painéis e móveis antigos, inclusive em igrejas e catedrais, mas não tinha nenhuma presença on-line. Os clientes chegavam só por indicação.
+Este é um projeto pessoal que fiz para o meu pai. Ele trabalha há anos com restauração de arte sacra, esculturas em madeira, pinturas e painéis, inclusive em igrejas e catedrais, mas não tinha nenhuma presença on-line. Os clientes chegavam só por indicação.
 
 O objetivo do site é simples:
 
@@ -20,7 +20,7 @@ Ao mesmo tempo, aproveitei o projeto como laboratório para praticar o ciclo com
 ## O que o site tem
 
 - **Carrossel** com fotos de trabalhos reais de restauração
-- **Serviços**: restauração, marcenaria sob medida e acabamento
+- **Serviços**: arte sacra, patrimônio histórico, pinturas e painéis, metais, talha e douramento
 - **Sobre**: um pouco da história e a região atendida
 - **Contato** pelo WhatsApp, acessível de qualquer parte da página
 - Layout responsivo, pensado primeiro para o celular

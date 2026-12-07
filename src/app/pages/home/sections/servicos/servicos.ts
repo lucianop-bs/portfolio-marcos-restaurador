@@ -67,6 +67,7 @@ export class Servicos {
         { src: '/images/oratorio-antes-depois.webp', alt: 'Pintura do oratório antes e depois', pos: '30% center' },
         { src: '/images/08-quadro-higienizacao-fungos.webp', alt: 'Quadro durante a higienização de fungos' },
         { src: '/images/athosbulcao-catedral-1.jpeg', alt: 'Painel sacro sendo instalado', pos: '25% center' },
+        { src: '/images/oratorio.webp', alt: 'Oratório de madeira pintado' },
       ],
     },
     {
@@ -88,14 +89,6 @@ export class Servicos {
         { src: '/images/13-imagem-prata-detalhe-base.webp', alt: 'Base em talha dourada' },
         { src: '/images/15-imagem-prata-outra-vista.webp', alt: 'Imagem sobre base em talha dourada', pos: 'center 80%' },
         { src: '/images/menino-jesus-base-antes.webp', alt: 'Pedestal danificado antes da restauração' },
-      ],
-    },
-    {
-      titulo: 'Móveis e marcenaria',
-      descricao: 'Móveis antigos restaurados e peças sob medida, feitas à mão do desenho ao acabamento.',
-      itens: ['Restauração estrutural', 'Peças sob medida', 'Tingimento, verniz e polimento'],
-      fotos: [
-        { src: '/images/oratorio.webp', alt: 'Oratório de madeira pintado' },
       ],
     },
   ];
