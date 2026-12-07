@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { CONTATO } from '../../../../../contato';
 import { Foto, TRABALHOS, Trabalho } from './trabalhos.data';
 
@@ -6,63 +6,16 @@ import { Foto, TRABALHOS, Trabalho } from './trabalhos.data';
   selector: 'app-trabalhos',
   styleUrl: './trabalhos.css',
   templateUrl: './trabalhos.html',
-  host: {
-    '(window:scroll)': 'agendar()',
-    '(window:resize)': 'agendar(true)',
-  },
 })
 export class Trabalhos {
   protected readonly trabalhos = TRABALHOS;
   protected readonly contato = CONTATO;
-
-  protected readonly pinado = signal(false);
-  protected readonly alturaTotal = signal<number | null>(null);
-  protected readonly progresso = signal(0);
-  private readonly passo = signal(0);
-
-  private readonly posicao = computed(() => this.progresso() * (this.trabalhos.length - 1));
-  protected readonly atual = computed(() => Math.round(this.posicao()));
-
-  protected readonly deslocamento = computed(() => {
-    const pos = this.posicao();
-    const inteiro = Math.floor(pos);
-    const fracao = pos - inteiro;
-    const t = Math.min(1, Math.max(0, (fracao - PAUSA) / (1 - 2 * PAUSA)));
-    const suave = t * t * (3 - 2 * t);
-    return -(inteiro + suave) * this.passo();
-  });
+  protected readonly atual = signal(0);
 
   private readonly escolhida = signal<Record<string, number>>({});
-
-  private readonly bloco = viewChild.required<ElementRef<HTMLElement>>('bloco');
   private readonly trilho = viewChild.required<ElementRef<HTMLElement>>('trilho');
 
   private quadroAgendado = false;
-  private precisaMedir = false;
-
-  constructor() {
-    afterNextRender(() => {
-      const telaGrande = matchMedia('(width >= 48em) and (prefers-reduced-motion: no-preference)');
-      const aplicar = () => {
-        this.pinado.set(telaGrande.matches);
-        if (telaGrande.matches) {
-          requestAnimationFrame(() => this.medir());
-        } else {
-          this.alturaTotal.set(null);
-          this.aoArrastar();
-        }
-      };
-      telaGrande.addEventListener('change', aplicar);
-      aplicar();
-    });
-  }
-
-  protected aoArrastar(): void {
-    if (this.pinado()) return;
-    const trilho = this.trilho().nativeElement;
-    const total = trilho.scrollWidth - trilho.clientWidth;
-    this.progresso.set(total > 0 ? Math.min(1, Math.max(0, trilho.scrollLeft / total)) : 0);
-  }
 
   protected fotoAtual(t: Trabalho): Foto {
     return t.fotos[this.escolhida()[t.id] ?? 0];
@@ -76,45 +29,48 @@ export class Trabalhos {
     this.escolhida.update((atual) => ({ ...atual, [t.id]: i }));
   }
 
-  protected agendar(remedir = false): void {
-    if (!this.pinado()) return;
-    this.precisaMedir ||= remedir;
+  protected anterior(): void {
+    this.irPara(this.atual() - 1);
+  }
+
+  protected proximo(): void {
+    this.irPara(this.atual() + 1);
+  }
+
+  protected irPara(indice: number): void {
+    const alvo = Math.min(this.trabalhos.length - 1, Math.max(0, indice));
+    const trilho = this.trilho().nativeElement;
+    const cards = this.cards();
+    if (!cards[alvo]) return;
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    trilho.scrollTo({ left: cards[alvo].offsetLeft - cards[0].offsetLeft, behavior: reduzir ? 'auto' : 'smooth' });
+    this.atual.set(alvo);
+  }
+
+  protected aoRolar(): void {
     if (this.quadroAgendado) return;
     this.quadroAgendado = true;
     requestAnimationFrame(() => {
       this.quadroAgendado = false;
-      if (this.precisaMedir) {
-        this.precisaMedir = false;
-        this.medir();
-      } else {
-        this.acompanharRolagem();
-      }
+      const cards = this.cards();
+      if (cards.length < 2) return;
+      const passo = cards[1].offsetLeft - cards[0].offsetLeft;
+      const indice = Math.round(this.trilho().nativeElement.scrollLeft / passo);
+      this.atual.set(Math.min(cards.length - 1, Math.max(0, indice)));
     });
   }
 
-  private medir(): void {
-    const [primeiro, segundo] = this.trilho().nativeElement.querySelectorAll<HTMLElement>('.trabalho');
-    this.passo.set(segundo ? segundo.offsetLeft - primeiro.offsetLeft : 0);
-    this.alturaTotal.set(window.innerHeight - this.alturaNavbar() + this.rolagemNecessaria());
-    this.acompanharRolagem();
+  protected teclado(e: KeyboardEvent): void {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.proximo();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.anterior();
+    }
   }
 
-  private rolagemNecessaria(): number {
-    return (this.trabalhos.length - 1) * this.passo() * ROLAGEM_POR_PX;
-  }
-
-  private acompanharRolagem(): void {
-    const total = this.rolagemNecessaria();
-    if (total === 0) return;
-    const topo = this.bloco().nativeElement.getBoundingClientRect().top;
-    const p = (this.alturaNavbar() - topo) / total;
-    this.progresso.set(Math.min(1, Math.max(0, p)));
-  }
-
-  private alturaNavbar(): number {
-    return document.querySelector<HTMLElement>('app-navbar .navbar')?.offsetHeight ?? 0;
+  private cards(): HTMLElement[] {
+    return [...this.trilho().nativeElement.querySelectorAll<HTMLElement>('.trabalho')];
   }
 }
-
-const PAUSA = 0.2;
-const ROLAGEM_POR_PX = 1;

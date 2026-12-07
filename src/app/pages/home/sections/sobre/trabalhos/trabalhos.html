@@ -1,16 +1,62 @@
-<div class="trabalhos" #bloco [class.pinado]="pinado()" [style.height.px]="alturaTotal()">
+<div class="trabalhos">
   <div class="palco">
     <header class="container palco-topo">
       <h3 class="palco-titulo">Trabalhos</h3>
-      <a class="ver-mais" [href]="contato.instagram" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" /></svg>
-        Ver mais no Instagram
-      </a>
+      <div class="acoes">
+        <a class="ver-mais" [href]="contato.instagram" target="_blank" rel="noopener">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          Ver mais no Instagram
+        </a>
+        <div class="setas">
+          <button
+            type="button"
+            class="seta"
+            aria-label="Trabalho anterior"
+            [disabled]="atual() === 0"
+            (click)="anterior()"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button
+            type="button"
+            class="seta"
+            aria-label="Próximo trabalho"
+            [disabled]="atual() === trabalhos.length - 1"
+            (click)="proximo()"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <div class="trilho" #trilho [style.translate]="pinado() ? deslocamento() + 'px 0' : null" (scroll)="aoArrastar()">
+    <div
+      class="trilho"
+      #trilho
+      tabindex="0"
+      role="region"
+      aria-label="Galeria de trabalhos. Use as setas do teclado para navegar."
+      (scroll)="aoRolar()"
+      (keydown)="teclado($event)"
+    >
       @for (t of trabalhos; track t.id; let i = $index) {
-        <article class="trabalho" [class.ativo]="i === atual()" [attr.aria-labelledby]="'trabalho-' + t.id">
+        <article
+          class="trabalho"
+          [class.ativo]="i === atual()"
+          [attr.aria-labelledby]="'trabalho-' + t.id"
+        >
           <div class="fotos">
             <figure class="foto-principal">
               @for (foto of [fotoAtual(t)]; track foto.src) {
@@ -19,7 +65,8 @@
                   [alt]="foto.alt"
                   [style.object-position]="foto.pos ?? 'center'"
                   loading="lazy"
-                  decoding="async" />
+                  decoding="async"
+                />
                 @if (foto.etiqueta) {
                   <figcaption class="etiqueta">{{ foto.etiqueta }}</figcaption>
                 }
@@ -35,7 +82,8 @@
                     [class.escolhida]="indiceFoto(t) === f"
                     [attr.aria-pressed]="indiceFoto(t) === f"
                     [attr.aria-label]="'Ver foto: ' + foto.alt"
-                    (click)="escolher(t, f)">
+                    (click)="escolher(t, f)"
+                  >
                     <img [src]="foto.src" alt="" loading="lazy" decoding="async" />
                   </button>
                 }
@@ -50,10 +98,6 @@
           </div>
         </article>
       }
-    </div>
-
-    <div class="progresso" aria-hidden="true">
-      <span [style.scale]="progresso() + ' 1'"></span>
     </div>
   </div>
 </div>

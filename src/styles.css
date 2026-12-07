@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap');
+@import '@fontsource/mrs-saint-delafield/latin-400.css';
+@import '@fontsource-variable/cormorant/wght.css';
+@import '@fontsource-variable/inter/wght.css';
 
 * {
   margin: 0;
@@ -9,8 +10,8 @@
 
 :root {
   --font-title-navbar: "Mrs Saint Delafield", cursive;
-  --font-sub-title-navbar: "Cormorant", serif;
-  --font-body: "Inter", sans-serif;
+  --font-sub-title-navbar: "Cormorant Variable", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
 
   --cor-dourado: #B68235;
   --cor-dourado-escuro: #9A6C2A;

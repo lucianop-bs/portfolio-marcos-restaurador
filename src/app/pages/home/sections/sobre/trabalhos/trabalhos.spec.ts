@@ -23,6 +23,13 @@ describe('Trabalhos', () => {
     }
   });
 
+  it('começa no primeiro trabalho, com a seta "anterior" desabilitada', () => {
+    const [anterior, proximo] = host.querySelectorAll<HTMLButtonElement>('.seta');
+    expect(anterior.disabled).toBe(true);
+    expect(proximo.disabled).toBe(false);
+    expect(host.querySelector('.trabalho.ativo .titulo')?.textContent?.trim()).toBe(TRABALHOS[0].titulo);
+  });
+
   it('clicar numa miniatura troca a foto principal do trabalho', async () => {
     const card = host.querySelector<HTMLElement>('.trabalho')!;
     const principal = () => card.querySelector<HTMLImageElement>('.foto-principal img')!.getAttribute('src');
