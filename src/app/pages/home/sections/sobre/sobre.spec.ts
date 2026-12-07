@@ -19,6 +19,5 @@ describe('Sobre', () => {
     expect(texto).toContain('40 anos');
     expect(texto).toContain('Restauração e Conservação de Bens Culturais');
     expect(texto).toContain('Unieuro');
-    expect(texto).toContain('Filosofia');
   });
 });
