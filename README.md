@@ -20,7 +20,7 @@ Ao mesmo tempo, aproveitei o projeto como laboratório para praticar o ciclo com
 ## O que o site tem
 
 - **Carrossel** com fotos de trabalhos reais de restauração
-- **Serviços**: arte sacra, patrimônio histórico, pinturas e painéis, metais, talha e douramento
+- **Serviços**: arte sacra, patrimônio histórico, pinturas e painéis
 - **Sobre**: um pouco da história e a região atendida
 - **Contato** pelo WhatsApp, acessível de qualquer parte da página
 - Layout responsivo, pensado primeiro para o celular

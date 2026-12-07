@@ -70,27 +70,6 @@ export class Servicos {
         { src: '/images/oratorio.webp', alt: 'Oratório de madeira pintado' },
       ],
     },
-    {
-      titulo: 'Ouro, prata e bronze',
-      descricao: 'Esculturas e peças em metal tratadas para recuperar o brilho e frear a corrosão.',
-      itens: ['Limpeza de oxidação', 'Tratamento de corrosão', 'Proteção final'],
-      fotos: [
-        { src: '/images/16-marcos-estatua-bronze-mercurio.webp', alt: 'Escultura de Mercúrio em bronze', pos: 'center 20%' },
-        { src: '/images/12-imagem-prata-corpo-inteiro.webp', alt: 'Imagem sacra em prata', pos: 'center 30%' },
-        { src: '/images/14-imagem-prata-verso.webp', alt: 'Verso da imagem em prata' },
-        { src: '/images/17-estatua-bronze-detalhe.webp', alt: 'Marcos ao lado da escultura em bronze' },
-      ],
-    },
-    {
-      titulo: 'Talha e douramento',
-      descricao: 'Bases, molduras e ornamentos em talha dourada recuperados nos mínimos detalhes.',
-      itens: ['Recomposição de ornamentos', 'Douramento', 'Integração ao conjunto original'],
-      fotos: [
-        { src: '/images/13-imagem-prata-detalhe-base.webp', alt: 'Base em talha dourada' },
-        { src: '/images/15-imagem-prata-outra-vista.webp', alt: 'Imagem sobre base em talha dourada', pos: 'center 80%' },
-        { src: '/images/menino-jesus-base-antes.webp', alt: 'Pedestal danificado antes da restauração' },
-      ],
-    },
   ];
 
   protected mover(e: PointerEvent): void {
